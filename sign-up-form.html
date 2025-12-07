@@ -90,13 +90,20 @@
         </div>
 
         <!-- 提交按鈕 -->
-        <button type="submit">註冊</button>
+        <button type="submit" :disabled="!canSubmit">註冊</button>
       </form>
 
       <!-- 即時預覽 -->
       <div class="preview">
         <h3>填寫內容預覽</h3>
         <!-- 顯示所有填寫的內容 -->
+        <p>姓名:{{form.name}}</p>
+        <p>Email:{{form.email}}</p>
+        <p>年齡:{{form.age}}</p>
+        <p>性別:{{form.gender}}</p>
+        <p>居住縣市:{{form.city}}</p>
+        <p>興趣:{{form.interests.join(', ')}}</p>
+        <p>同意條款:{{form.agreed?'是':'否'}}</p>
       </div>
     </div>
 
@@ -129,6 +136,15 @@
         },
         computed: {
           canSubmit() {
+            return (
+              this.form.name &&
+              this.form.email &&
+              this.form.age !== "" &&
+              this.form.gender &&
+              this.form.city &&
+              this.form.interests.length > 0 &&
+              this.form.agreed === true
+            );
             // 檢查是否可以提交
             // 條件：姓名、email、年齡、性別、城市都已填寫，且同意條款
           },
