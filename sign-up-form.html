@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vue-sign-up-form</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
   </head>
   <body>
     <div id="app">
@@ -13,25 +14,42 @@
         <!-- 姓名 -->
         <div class="form-group">
           <label>姓名：</label>
-          <input type="text" placeholder="請輸入姓名" />
+          <input
+            type="text"
+            placeholder="請輸入姓名"
+            v-model.trim="form.name"
+          />
         </div>
 
         <!-- Email -->
         <div class="form-group">
           <label>Email：</label>
-          <input type="email" placeholder="請輸入 Email" />
+          <input type="email" placeholder="請輸入 Email" v-model="form.email" />
         </div>
 
         <!-- 年齡 -->
         <div class="form-group">
           <label>年齡：</label>
-          <input type="number" placeholder="請輸入年齡" min="0" max="120" />
+          <input
+            type="number"
+            placeholder="請輸入年齡"
+            min="0"
+            max="120"
+            v-model="form.age"
+          />
         </div>
 
         <!-- 性別（單選） -->
         <div class="form-group">
           <label>性別：</label>
           <div class="radio-group">
+            <label v-for="gender in genders" :key="gender">
+              <input
+                type="radio"
+                v-model="form.gender"
+                :value="gender"
+              />{{gender}}
+            </label>
             <!-- 單選按鈕 -->
           </div>
         </div>
@@ -39,8 +57,10 @@
         <!-- 縣市（下拉） -->
         <div class="form-group">
           <label>居住縣市：</label>
-          <select>
-            <option value="">請選擇</option>
+          <select v-model="form.city">
+            <option :value="city" v-for="city in cities" :key="city">
+              {{city}}
+            </option>
             <!-- 選項 -->
           </select>
         </div>
@@ -49,6 +69,14 @@
         <div class="form-group">
           <label>興趣：</label>
           <div class="checkbox-group">
+            <label v-for="interests in interestOptions" :key="interests">
+              <input
+                type="checkbox"
+                v-model="form.interests"
+                :value="interests"
+              />
+              {{interests}}
+            </label>
             <!-- 複選框 -->
           </div>
         </div>
@@ -56,7 +84,7 @@
         <!-- 同意條款 -->
         <div class="form-group">
           <label class="agreement">
-            <input type="checkbox" />
+            <input type="checkbox" v-model="form.agreed" />
             我已閱讀並同意服務條款
           </label>
         </div>
